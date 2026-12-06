@@ -1,37 +1,15 @@
-export type Nota = {
-  id: number;
-  titulo: string;
-  contenido: string;
-  creadaEn: Date;
-  archivada: boolean;
-};
+import { eq } from "drizzle-orm";
+import { db } from "@/db";
+import { notas } from "@/db/schema";
 
-const datos: Nota[] = [
-  {
-    id: 1,
-    titulo: "Comprar café",
-    contenido: "Comprar granos de café para la semana.",
-    creadaEn: new Date("2026-12-05"),
-    archivada: false,
-  },
-  {
-    id: 2,
-    titulo: "Estudiar Next.js",
-    contenido: "Repasar layouts, rutas y componentes.",
-    creadaEn: new Date("2026-12-05"),
-    archivada: false,
-  },
-  {
-    id: 3,
-    titulo: "Proyecto de notas",
-    contenido: "Continuar desarrollando la aplicación de notas.",
-    creadaEn: new Date("2026-12-05"),
-    archivada: false,
-  },
-];
+export type Nota = typeof notas.$inferSelect;
 
 export async function obtenerNotas(): Promise<Nota[]> {
-  return datos;
+  return db
+    .select()
+    .from(notas)
+    .where(eq(notas.archivada, false))
+    .orderBy(notas.id);
 }
 
 export async function obtenerNota(
@@ -39,5 +17,10 @@ export async function obtenerNota(
 ): Promise<Nota | undefined> {
   if (!Number.isInteger(id)) return undefined;
 
-  return datos.find((nota) => nota.id === id);
+  const [nota] = await db
+    .select()
+    .from(notas)
+    .where(eq(notas.id, id));
+
+  return nota;
 }
