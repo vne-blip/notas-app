@@ -48,9 +48,12 @@ export default function Home() {
     Ver mis notas
   </Link>
 
-  <button className="rounded-xl bg-pink-500 px-5 py-3 font-semibold text-white shadow hover:bg-pink-600">
-    + Nueva nota
-  </button>
+ <Link
+  href="/notas/nueva"
+  className="rounded-xl bg-pink-500 px-5 py-3 font-semibold text-white shadow hover:bg-pink-600"
+>
+  + Nueva nota
+</Link>
 </div>
 
           </header>

@@ -24,3 +24,6 @@ export async function obtenerNota(
 
   return nota;
 }
+export async function crearNota(datos: { titulo: string; contenido: string }) {
+  await db.insert(notas).values(datos);
+}
