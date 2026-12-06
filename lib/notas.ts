@@ -1,10 +1,28 @@
-import { eq } from "drizzle-orm";
+import { eq, and, or, ilike } from "drizzle-orm";
 import { db } from "@/db";
 import { notas } from "@/db/schema";
 
 export type Nota = typeof notas.$inferSelect;
 
-export async function obtenerNotas(): Promise<Nota[]> {
+export async function obtenerNotas(busqueda?: string): Promise<Nota[]> {
+  const texto = busqueda?.trim();
+
+  if (texto) {
+    return db
+      .select()
+      .from(notas)
+      .where(
+        and(
+          eq(notas.archivada, false),
+          or(
+            ilike(notas.titulo, `%${texto}%`),
+            ilike(notas.contenido, `%${texto}%`)
+          )
+        )
+      )
+      .orderBy(notas.id);
+  }
+
   return db
     .select()
     .from(notas)
@@ -24,6 +42,10 @@ export async function obtenerNota(
 
   return nota;
 }
-export async function crearNota(datos: { titulo: string; contenido: string }) {
+
+export async function crearNota(datos: {
+  titulo: string;
+  contenido: string;
+}) {
   await db.insert(notas).values(datos);
 }
