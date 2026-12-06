@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { obtenerNota } from "@/lib/notas";
+import { UbicacionNota } from "@/components/UbicacionNota";
 
+export const instant = false;
 export default async function NotaDetalle({
   params,
 }: {
@@ -33,6 +35,14 @@ export default async function NotaDetalle({
         <p className="mt-6 text-sm text-gray-500">
           Fecha: {nota.creadaEn.toLocaleDateString("es-MX")}
         </p>
+
+        <hr className="my-5" />
+
+        <h2 className="text-lg font-semibold">
+          Ubicación de la nota
+        </h2>
+
+        <UbicacionNota />
       </article>
     </main>
   );

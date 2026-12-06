@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
 import Sidebar from "./components/Sidebar";
 import "./globals.css";
 
@@ -30,7 +31,9 @@ export default function RootLayout({
     >
       <body className="min-h-full">
         <div className="flex min-h-screen bg-gray-50">
-          <Sidebar />
+          <Suspense fallback={<aside className="w-64 bg-white" />}>
+            <Sidebar />
+          </Suspense>
 
           <div className="min-w-0 flex-1">
             {children}
