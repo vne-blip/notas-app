@@ -1,3 +1,4 @@
+import Link from "next/link";
 export default function Home() {
   const notas = [
     {
@@ -71,10 +72,18 @@ export default function Home() {
                 Organiza tus ideas y actividades.
               </p>
             </div>
-
-            <button className="rounded-xl bg-pink-500 px-5 py-3 font-semibold text-white shadow hover:bg-pink-600">
-              + Nueva nota
-            </button>
+            <div className="flex flex-wrap gap-3">
+  <Link
+    href="/notas"
+    className="rounded-xl border border-pink-500 px-5 py-3 font-semibold text-pink-600 hover:bg-pink-50"
+  >
+    Ver mis notas
+  </Link>
+  
+  <button className="rounded-xl bg-pink-500 px-5 py-3 font-semibold text-white shadow hover:bg-pink-600">
+    + Nueva nota
+  </button>
+</div>
 
           </header>
 
