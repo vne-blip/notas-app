@@ -24,39 +24,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-gray-50 text-gray-800">
 
-      <div className="flex min-h-screen">
-
-        {/* Barra lateral */}
-        <aside className="hidden w-64 border-r bg-white p-6 md:block">
-
-          <h1 className="mb-10 text-2xl font-bold text-pink-500">
-            ♡ Mis Notas
-          </h1>
-
-          <nav className="space-y-4">
-            <p className="rounded-xl bg-pink-100 p-3 font-semibold text-pink-600">
-              ▣ Todas las notas
-            </p>
-
-            <p className="p-3 text-gray-500">
-              ☆ Favoritas
-            </p>
-
-            <p className="p-3 text-gray-500">
-              ◷ Recientes
-            </p>
-          </nav>
-
-          <div className="mt-16 rounded-xl bg-pink-50 p-4">
-            <p className="font-semibold text-pink-600">
-              Organiza tus ideas
-            </p>
-            <p className="mt-2 text-sm text-gray-500">
-              Guarda tus pensamientos en un solo lugar.
-            </p>
-          </div>
-
-        </aside>
+      <div className="flex min-h-screen">       
 
         {/* Contenido principal */}
         <section className="flex-1 p-6 md:p-10">
@@ -79,7 +47,7 @@ export default function Home() {
   >
     Ver mis notas
   </Link>
-  
+
   <button className="rounded-xl bg-pink-500 px-5 py-3 font-semibold text-white shadow hover:bg-pink-600">
     + Nueva nota
   </button>
