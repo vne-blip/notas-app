@@ -1,6 +1,14 @@
+import { redirect } from "next/navigation";
+import { obtenerUsuarioId } from "@/lib/auth";
 import { FormularioCrearNota } from "@/components/FormularioCrearNota";
 
-export default function NuevaNotaPage() {
+export default async function NuevaNotaPage() {
+  const usuarioId = await obtenerUsuarioId();
+
+  if (!usuarioId) {
+    redirect("/login");
+  }
+
   return (
     <main className="p-4 md:p-8">
       <h1 className="text-3xl font-bold text-gray-800">

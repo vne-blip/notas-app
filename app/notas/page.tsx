@@ -1,6 +1,9 @@
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
 import { obtenerNotas } from "@/lib/notas";
+import { obtenerUsuarioId } from "@/lib/auth";
 import { TablaNotas } from "@/components/TablaNotas";
+
 
 type Props = {
   searchParams: Promise<{
@@ -10,15 +13,23 @@ type Props = {
 
 async function ListaNotas({
   buscar,
+  usuarioId,
 }: {
   buscar?: string;
+  usuarioId: number;
 }) {
-  const notas = await obtenerNotas(buscar);
+  const notas = await obtenerNotas(usuarioId, buscar);
 
   return <TablaNotas notas={notas} />;
 }
 
 export default async function NotasPage({ searchParams }: Props) {
+  const usuarioId = await obtenerUsuarioId();
+
+  if (!usuarioId) {
+    redirect("/login");
+  }
+
   const parametros = await searchParams;
   const buscar = parametros.buscar ?? "";
 
@@ -44,7 +55,7 @@ export default async function NotasPage({ searchParams }: Props) {
       </form>
 
       <Suspense fallback={<p className="mt-4">Cargando notas...</p>}>
-        <ListaNotas buscar={buscar} />
+        <ListaNotas buscar={buscar} usuarioId={usuarioId} />
       </Suspense>
     </main>
   );

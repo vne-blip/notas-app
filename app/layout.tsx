@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Suspense } from "react";
-import Sidebar from "./components/Sidebar";
 import "./globals.css";
 import { RegistrarSW } from "@/components/RegistrarSW";
+import ContenidoLayout from "./components/ContenidoLayout";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,15 +36,7 @@ export default function RootLayout({
     >
       <body className="min-h-full">
         <RegistrarSW />
-        <div className="flex min-h-screen bg-gray-50">
-          <Suspense fallback={<aside className="w-64 bg-white" />}>
-            <Sidebar />
-          </Suspense>
-
-          <div className="min-w-0 flex-1">
-            {children}
-          </div>
-        </div>
+        <ContenidoLayout>{children}</ContenidoLayout>
       </body>
     </html>
   );

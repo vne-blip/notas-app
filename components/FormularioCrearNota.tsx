@@ -12,10 +12,7 @@ export function FormularioCrearNota() {
   return (
     <form action={accion} className="mt-4 flex max-w-xl flex-col gap-4">
       {estado.error && (
-        <p
-          role="alert"
-          className="rounded border border-red-500 p-3 text-red-500"
-        >
+        <p role="alert" className="rounded border border-red-500 p-3 text-red-500">
           {estado.error}
         </p>
       )}
@@ -43,10 +40,7 @@ export function FormularioCrearNota() {
           {pendiente ? "Guardando..." : "Guardar"}
         </button>
 
-        <Link
-          href="/notas"
-          className="rounded border px-4 py-2 hover:bg-zinc-100"
-        >
+        <Link href="/notas" className="rounded border px-4 py-2 hover:bg-zinc-100">
           Cancelar
         </Link>
       </div>

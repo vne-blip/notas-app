@@ -14,7 +14,7 @@ export default function Sidebar() {
   ];
 
   return (
-    <aside className="hidden w-64 shrink-0 border-r bg-white p-6 md:block">
+    <aside className="hidden w-64 shrink-0 border-r bg-white p-6 md:flex md:flex-col">
       <Link href="/" className="mb-10 block text-2xl font-bold text-pink-500">
         ♡ Mis Notas
       </Link>
@@ -43,11 +43,24 @@ export default function Sidebar() {
         })}
       </nav>
 
-      <div className="mt-16 rounded-xl bg-pink-50 p-4">
-        <p className="font-semibold text-pink-600">Organiza tus ideas</p>
-        <p className="mt-2 text-sm text-gray-500">
-          Guarda tus pensamientos en un solo lugar.
-        </p>
+      <div className="mt-auto">
+        <div className="mb-5 rounded-xl bg-pink-50 p-4">
+          <p className="font-semibold text-pink-600">
+            Organiza tus ideas
+          </p>
+          <p className="mt-2 text-sm text-gray-500">
+            Guarda tus pensamientos en un solo lugar.
+          </p>
+        </div>
+
+        <form action="/api/logout" method="POST">
+          <button
+            type="submit"
+            className="w-full rounded-xl border border-pink-200 p-3 font-semibold text-pink-600 hover:bg-pink-50"
+          >
+            Cerrar sesión
+          </button>
+        </form>
       </div>
     </aside>
   );
