@@ -6,6 +6,10 @@ import { usePathname } from "next/navigation";
 export default function Sidebar() {
   const pathname = usePathname();
 
+  if (pathname === "/registro" || pathname === "/login") {
+    return null;
+  }
+
   const enlaces = [
     { nombre: "Inicio", ruta: "/" },
     { nombre: "Todas las notas", ruta: "/notas" },

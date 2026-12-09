@@ -1,26 +1,18 @@
 "use client";
 
 import { Suspense } from "react";
-import { usePathname } from "next/navigation";
 import Sidebar from "./Sidebar";
 
+// No usamos usePathname aquí: con cacheComponents debe ir dentro de <Suspense>.
+// Sidebar decide por sí mismo si se oculta en /login y /registro.
 export default function ContenidoLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const pathname = usePathname();
-
-  const ocultarMenu =
-    pathname === "/registro" || pathname === "/login";
-
-  if (ocultarMenu) {
-    return <main className="min-h-screen">{children}</main>;
-  }
-
   return (
     <div className="flex min-h-screen bg-gray-50">
-      <Suspense fallback={<aside className="w-64 bg-white" />}>
+      <Suspense fallback={null}>
         <Sidebar />
       </Suspense>
 
