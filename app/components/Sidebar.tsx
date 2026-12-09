@@ -18,6 +18,43 @@ export default function Sidebar() {
   ];
 
   return (
+    <>
+      {/* Barra superior solo en celular (el aside de abajo solo se ve en pantallas md+) */}
+      <header className="sticky top-0 z-20 border-b bg-white md:hidden">
+        <div className="flex items-center justify-between px-4 py-3">
+          <Link href="/" className="text-xl font-bold text-pink-500">
+            ♡ Mis Notas
+          </Link>
+          <form action="/api/logout" method="POST">
+            <button
+              type="submit"
+              className="rounded-lg border border-pink-200 px-3 py-1.5 text-sm font-semibold text-pink-600"
+            >
+              Cerrar sesión
+            </button>
+          </form>
+        </div>
+        <nav className="flex gap-2 overflow-x-auto px-4 pb-3 text-sm">
+          {[
+            { nombre: "Inicio", ruta: "/" },
+            { nombre: "Mis notas", ruta: "/notas" },
+            { nombre: "+ Nueva nota", ruta: "/notas/nueva" },
+          ].map((enlace) => (
+            <Link
+              key={enlace.ruta}
+              href={enlace.ruta}
+              className={`whitespace-nowrap rounded-full px-3 py-1.5 font-semibold ${
+                pathname === enlace.ruta
+                  ? "bg-pink-500 text-white"
+                  : "bg-pink-50 text-pink-600"
+              }`}
+            >
+              {enlace.nombre}
+            </Link>
+          ))}
+        </nav>
+      </header>
+
     <aside className="hidden w-64 shrink-0 border-r bg-white p-6 md:flex md:flex-col">
       <Link href="/" className="mb-10 block text-2xl font-bold text-pink-500">
         ♡ Mis Notas
@@ -67,5 +104,6 @@ export default function Sidebar() {
         </form>
       </div>
     </aside>
+    </>
   );
 }
