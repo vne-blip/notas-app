@@ -6,7 +6,11 @@ CREATE TABLE "usuarios" (
     "creado_en" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
-ALTER TABLE "notas" ADD COLUMN "usuario_id" integer;
---> statement-breakpoint
-ALTER TABLE "notas" ADD CONSTRAINT "notas_usuario_id_usuarios_id_fkey"
-FOREIGN KEY ("usuario_id") REFERENCES "usuarios"("id");
+CREATE TABLE "notas" (
+    "id" integer PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    "usuario_id" integer REFERENCES "usuarios"("id"),
+    "titulo" varchar(255) NOT NULL,
+    "contenido" text NOT NULL,
+    "creada_en" timestamp with time zone DEFAULT now() NOT NULL,
+    "archivada" boolean DEFAULT false NOT NULL
+);
