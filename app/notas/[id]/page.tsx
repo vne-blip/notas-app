@@ -70,8 +70,7 @@ export default async function NotaDetalle({
         <h2 className="text-lg font-semibold">
           Ubicación de la nota
         </h2>
-
-        <UbicacionNota />
+<UbicacionNota notaId={nota.id} />
       </article>
     </main>
   );

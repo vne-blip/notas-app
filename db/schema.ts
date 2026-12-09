@@ -1,5 +1,6 @@
 import {
   boolean,
+  doublePrecision,
   integer,
   pgTable,
   text,
@@ -26,4 +27,6 @@ export const notas = pgTable("notas", {
     .defaultNow()
     .notNull(),
   archivada: boolean().notNull().default(false),
+  latitud: doublePrecision(),
+  longitud: doublePrecision(),
 });

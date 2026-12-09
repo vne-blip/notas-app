@@ -1,0 +1,81 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "6283d44a-d36c-41ba-896a-4c0a5de5169d",
+  "prevIds": [
+    "4029a4e7-1df5-42f5-a8db-f1972dd23b55"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "notas",
+        "latitud"
+      ],
+      "writes": [
+        "s|col|public.notas.latitud",
+        "n|col|public.notas.latitud",
+        "e|col|public.notas.latitud"
+      ],
+      "reads": [
+        "n|tbl|public.notas",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "notas",
+        "longitud"
+      ],
+      "writes": [
+        "s|col|public.notas.longitud",
+        "n|col|public.notas.longitud",
+        "e|col|public.notas.longitud"
+      ],
+      "reads": [
+        "n|tbl|public.notas",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "notas",
+        "name": "latitud",
+        "type": "double precision",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "notas",
+        "name": "longitud",
+        "type": "double precision",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

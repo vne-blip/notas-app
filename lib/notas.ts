@@ -57,6 +57,7 @@ export async function crearNota(datos: {
 }) {
   await db.insert(notas).values(datos);
 }
+
 export async function actualizarNota(
   id: number,
   usuarioId: number,
@@ -75,12 +76,33 @@ export async function actualizarNota(
       )
     );
 }
+
 export async function eliminarNota(
   id: number,
   usuarioId: number
 ) {
   await db
     .delete(notas)
+    .where(
+      and(
+        eq(notas.id, id),
+        eq(notas.usuarioId, usuarioId)
+      )
+    );
+}
+
+export async function guardarUbicacionNota(
+  id: number,
+  usuarioId: number,
+  latitud: number,
+  longitud: number
+) {
+  await db
+    .update(notas)
+    .set({
+      latitud,
+      longitud,
+    })
     .where(
       and(
         eq(notas.id, id),

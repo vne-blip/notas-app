@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { guardarUbicacionNotaAction } from "@/app/notas/actions";
 
-export function UbicacionNota() {
+export function UbicacionNota({ notaId }: { notaId: number }) {
   const [ubicacion, setUbicacion] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [cargando, setCargando] = useState(false);
 
   function obtenerUbicacion() {
     setError(null);
-    setUbicacion(null);
 
     if (!navigator.geolocation) {
       setError("Tu navegador no permite obtener la ubicación.");
@@ -19,15 +19,29 @@ export function UbicacionNota() {
     setCargando(true);
 
     navigator.geolocation.getCurrentPosition(
-      (posicion) => {
+      async (posicion) => {
         const latitud = posicion.coords.latitude;
         const longitud = posicion.coords.longitude;
 
-        setUbicacion(
-          `Latitud: ${latitud} | Longitud: ${longitud}`
-        );
+        try {
+          const resultado = await guardarUbicacionNotaAction(
+            notaId,
+            latitud,
+            longitud
+          );
 
-        setCargando(false);
+          if (resultado?.error) {
+            setError(resultado.error);
+          } else {
+            setUbicacion(
+              `Latitud: ${latitud} | Longitud: ${longitud}`
+            );
+          }
+        } catch {
+          setError("No se pudo guardar la ubicación.");
+        } finally {
+          setCargando(false);
+        }
       },
       () => {
         setError(
@@ -46,7 +60,7 @@ export function UbicacionNota() {
         disabled={cargando}
         className="rounded-lg bg-pink-600 px-4 py-2 text-white hover:bg-pink-700 disabled:opacity-50"
       >
-        {cargando ? "Obteniendo ubicación..." : "Obtener ubicación"}
+        {cargando ? "Guardando ubicación..." : "Obtener ubicación"}
       </button>
 
       {ubicacion && (

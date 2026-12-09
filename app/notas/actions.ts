@@ -4,8 +4,12 @@ import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { obtenerUsuarioId } from "@/lib/auth";
-import { crearNota, actualizarNota,eliminarNota } from "@/lib/notas";
-
+import {
+  crearNota,
+  actualizarNota,
+  eliminarNota,
+  guardarUbicacionNota,
+} from "@/lib/notas";
 const esquemaNota = z.object({
   titulo: z.string().trim().min(1, "El título es obligatorio").max(255),
   contenido: z.string().trim().min(1, "El contenido es obligatorio"),
@@ -80,4 +84,37 @@ export async function eliminarNotaAction(id: number) {
 
   revalidatePath("/notas");
   redirect("/notas");
+}
+export async function guardarUbicacionNotaAction(
+  id: number,
+  latitud: number,
+  longitud: number
+) {
+  const usuarioId = await obtenerUsuarioId();
+
+  if (!usuarioId) redirect("/login");
+
+  if (
+    !Number.isInteger(id) ||
+    id <= 0 ||
+    !Number.isFinite(latitud) ||
+    !Number.isFinite(longitud) ||
+    latitud < -90 ||
+    latitud > 90 ||
+    longitud < -180 ||
+    longitud > 180
+  ) {
+    return { error: "Los datos de ubicación no son válidos." };
+  }
+
+  await guardarUbicacionNota(
+    id,
+    usuarioId,
+    latitud,
+    longitud
+  );
+
+  revalidatePath(`/notas/${id}`);
+
+  return { error: null };
 }
