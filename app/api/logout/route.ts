@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
-  const respuesta = NextResponse.redirect(
-    new URL("/login", "http://localhost:3000")
-  );
+  // Redirige al /login del mismo sitio desde donde se cerró sesión
+  // (localhost, Vercel o el celular). 303 = después de un POST, ir con GET.
+  const respuesta = NextResponse.redirect(new URL("/login", request.url), 303);
 
   respuesta.cookies.set("sesion", "", {
     httpOnly: true,
-    secure: false,
+    secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
     maxAge: 0,
